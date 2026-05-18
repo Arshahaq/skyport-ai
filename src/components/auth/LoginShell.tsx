@@ -7,7 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-import { useAuth, Role } from "@/context/AuthContext";
+import { useAuth } from "@/context/AuthContext";
+import type { Role } from "@/context/AuthContext";
 
 interface Props {
   role: Role;
@@ -46,8 +47,10 @@ export default function LoginShell({
     setLoading(true);
     setTimeout(() => {
       const name = email.split("@")[0].replace(/[._]/g, " ");
-      login({ role, email, name, signedInAt: Date.now() });
-      console.log("[Login] success → navigating to", redirectTo);
+      const session = { role, email, name, signedInAt: Date.now() };
+      login(session);
+      console.log("[Login] success", { role, email, redirectTo });
+      console.log("[Login] stored auth state", session);
       toast.success(`Welcome, ${title}`);
       navigate(redirectTo, { replace: true });
     }, 500);

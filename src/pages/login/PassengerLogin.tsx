@@ -11,7 +11,7 @@ export default function PassengerLogin() {
       icon={<Users className="h-5 w-5" />}
       demoEmail="demo.passenger@aerosync.ai"
       demoPassword="passenger123"
-      redirectTo="/passenger"
+      redirectTo="/passenger/dashboard"
     />
   );
 }

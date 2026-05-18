@@ -1,20 +1,25 @@
 import { ReactNode } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { LogOut, Plane } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/context/AuthContext";
+import type { Role } from "@/context/AuthContext";
+import { getPortalNavItems } from "@/lib/portalRoutes";
+import { cn } from "@/lib/utils";
 
 interface Props {
   title: string;
   subtitle: string;
   roleLabel: string;
+  role: Role;
   children: ReactNode;
 }
 
-export default function DashboardShell({ title, subtitle, roleLabel, children }: Props) {
+export default function DashboardShell({ title, subtitle, roleLabel, role, children }: Props) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const navItems = getPortalNavItems(role);
 
   const handleLogout = () => {
     logout();
@@ -42,6 +47,22 @@ export default function DashboardShell({ title, subtitle, roleLabel, children }:
       </header>
 
       <main className="container mx-auto px-6 py-10">
+        <nav className="mb-8 flex gap-2 overflow-x-auto rounded-xl border border-border bg-card/70 p-2 backdrop-blur" aria-label={`${roleLabel} navigation`}>
+          {navItems.map((item) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              className={({ isActive }) =>
+                cn(
+                  "shrink-0 rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground",
+                  isActive && "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground"
+                )
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
         <div className="mb-8">
           <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
           <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>
