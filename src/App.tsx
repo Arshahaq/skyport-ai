@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Navigate, Routes, Route } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/context/AuthContext";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
@@ -19,6 +19,10 @@ export default function App() {
         <Route path="/login/passenger" element={<PassengerLogin />} />
         <Route path="/login/authority" element={<AuthorityLogin />} />
         <Route path="/login/captain" element={<CaptainLogin />} />
+
+        <Route path="/passenger" element={<Navigate to="/passenger/dashboard" replace />} />
+        <Route path="/authority" element={<Navigate to="/authority/dashboard" replace />} />
+        <Route path="/captain" element={<Navigate to="/captain/dashboard" replace />} />
 
         <Route
           path="/passenger/dashboard"
