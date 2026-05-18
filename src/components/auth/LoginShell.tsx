@@ -7,9 +7,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
+import { useAuth, Role } from "@/context/AuthContext";
 
 interface Props {
-  role: "passenger" | "authority" | "captain";
+  role: Role;
   title: string;
   tagline: string;
   accent: string;
@@ -30,6 +31,7 @@ export default function LoginShell({
   redirectTo,
 }: Props) {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
@@ -37,26 +39,18 @@ export default function LoginShell({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!email || !password) {
+      toast.error("Please enter your credentials");
+      return;
+    }
     setLoading(true);
     setTimeout(() => {
-      // Mock auth — accepts demo or any non-empty values
-      if (!email || !password) {
-        toast.error("Please enter your credentials");
-        setLoading(false);
-        return;
-      }
-      const session = { role, email, signedInAt: Date.now() };
-      try {
-        if (typeof window !== "undefined") {
-          window.localStorage.setItem("aerosync.session", JSON.stringify(session));
-        }
-      } catch {}
-      toast.success(`Welcome, ${title.toLowerCase()}.`);
-      // Portals not yet built — for now go home with a notice.
-      // Replace with `navigate(redirectTo)` once portals ship.
-      void redirectTo;
-      navigate("/");
-    }, 700);
+      const name = email.split("@")[0].replace(/[._]/g, " ");
+      login({ role, email, name, signedInAt: Date.now() });
+      console.log("[Login] success → navigating to", redirectTo);
+      toast.success(`Welcome, ${title}`);
+      navigate(redirectTo, { replace: true });
+    }, 500);
   };
 
   const useDemo = () => {
@@ -161,7 +155,7 @@ export default function LoginShell({
               </div>
 
               <p className="mt-6 text-center text-xs text-muted-foreground">
-                Portal dashboards arrive in the next build phase. Sign-in is mocked for the demo.
+                Mock authentication — any non-empty credentials work for the demo.
               </p>
             </div>
           </motion.div>
