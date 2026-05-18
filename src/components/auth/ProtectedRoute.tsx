@@ -1,5 +1,6 @@
 import { Navigate, useLocation } from "react-router-dom";
-import { useAuth, Role } from "@/context/AuthContext";
+import { useAuth } from "@/context/AuthContext";
+import type { Role } from "@/context/AuthContext";
 
 interface Props {
   allowedRoles: Role[];

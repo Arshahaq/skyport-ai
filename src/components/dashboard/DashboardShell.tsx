@@ -3,7 +3,8 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import { LogOut, Plane } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Role, useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/context/AuthContext";
+import type { Role } from "@/context/AuthContext";
 import { getPortalNavItems } from "@/lib/portalRoutes";
 import { cn } from "@/lib/utils";
 
