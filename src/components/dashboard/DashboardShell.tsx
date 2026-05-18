@@ -13,29 +13,28 @@ interface Props {
   subtitle: string;
   roleLabel: string;
   role: Role;
+  rightSlot?: ReactNode;
   children: ReactNode;
 }
 
-export default function DashboardShell({ title, subtitle, roleLabel, role, children }: Props) {
+export default function DashboardShell({ title, subtitle, roleLabel, role, rightSlot, children }: Props) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const navItems = getPortalNavItems(role);
 
-  const handleLogout = () => {
-    logout();
-    navigate("/", { replace: true });
-  };
+  const handleLogout = () => { logout(); navigate("/", { replace: true }); };
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b border-border bg-card/80 backdrop-blur">
-        <div className="container mx-auto flex h-16 items-center justify-between px-6">
+      <header className="sticky top-0 z-40 border-b border-border bg-card/85 backdrop-blur">
+        <div className="container mx-auto flex h-14 items-center justify-between px-6">
           <Link to="/" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-glow">
               <Plane className="h-4 w-4 -rotate-45" />
             </div>
             <span className="text-sm font-semibold tracking-tight">AeroSync AI</span>
-            <Badge variant="outline" className="ml-2 text-[10px]">{roleLabel}</Badge>
+            <Badge variant="outline" className="ml-2 text-[10px] font-mono">{roleLabel}</Badge>
+            <span className="ml-2 hidden font-mono text-[10px] text-muted-foreground md:inline">BLR · VOBL</span>
           </Link>
           <div className="flex items-center gap-3">
             <span className="hidden text-xs text-muted-foreground sm:inline">{user?.email}</span>
@@ -44,28 +43,34 @@ export default function DashboardShell({ title, subtitle, roleLabel, role, child
             </Button>
           </div>
         </div>
+        <nav className="border-t border-border bg-card/60">
+          <div className="container mx-auto flex gap-1 overflow-x-auto px-6 py-2">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                end={item.path.endsWith("/dashboard")}
+                className={({ isActive }) =>
+                  cn(
+                    "shrink-0 rounded-md px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/10 hover:text-foreground",
+                    isActive && "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground",
+                  )
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </div>
+        </nav>
       </header>
 
-      <main className="container mx-auto px-6 py-10">
-        <nav className="mb-8 flex gap-2 overflow-x-auto rounded-xl border border-border bg-card/70 p-2 backdrop-blur" aria-label={`${roleLabel} navigation`}>
-          {navItems.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              className={({ isActive }) =>
-                cn(
-                  "shrink-0 rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground",
-                  isActive && "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground"
-                )
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-        <div className="mb-8">
-          <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
-          <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>
+      <main className="container mx-auto px-6 py-8">
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+            <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>
+          </div>
+          {rightSlot}
         </div>
         {children}
       </main>
