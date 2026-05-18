@@ -20,15 +20,18 @@ export default function ProtectedRoute({ allowedRoles, children }: Props) {
 
   if (!user) {
     const target = `/login/${allowedRoles[0]}`;
-    console.log("[Guard] no user, redirect →", target);
+    console.log("[Guard] decision", { status: "blocked", reason: "no-session", currentPath: location.pathname, allowedRoles, redirectTo: target });
     return <Navigate to={target} state={{ from: location }} replace />;
   }
 
+  console.log("[Guard] role detection", { currentPath: location.pathname, detectedRole: user.role, allowedRoles });
+
   if (!allowedRoles.includes(user.role)) {
     const target = `/${user.role}/dashboard`;
-    console.log("[Guard] role mismatch, redirect →", target);
+    console.log("[Guard] decision", { status: "blocked", reason: "role-mismatch", currentPath: location.pathname, redirectTo: target });
     return <Navigate to={target} replace />;
   }
 
+  console.log("[Guard] decision", { status: "allowed", currentPath: location.pathname, role: user.role });
   return <>{children}</>;
 }
