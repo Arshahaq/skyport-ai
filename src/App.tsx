@@ -9,6 +9,7 @@ import CaptainLogin from "@/pages/login/CaptainLogin";
 import PassengerDashboard from "@/pages/dashboards/PassengerDashboard";
 import AuthorityDashboard from "@/pages/dashboards/AuthorityDashboard";
 import CaptainDashboard from "@/pages/dashboards/CaptainDashboard";
+import PortalModulePage from "@/pages/dashboards/PortalModulePage";
 import NotFound from "@/pages/NotFound";
 
 export default function App() {
@@ -32,6 +33,24 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+        {[
+          "boarding-pass",
+          "flight-status",
+          "terminal-map",
+          "baggage",
+          "ai-concierge",
+          "notifications",
+        ].map((moduleId) => (
+          <Route
+            key={`passenger-${moduleId}`}
+            path={`/passenger/${moduleId}`}
+            element={
+              <ProtectedRoute allowedRoles={["passenger"]}>
+                <PortalModulePage role="passenger" moduleId={moduleId} roleLabel="PASSENGER" />
+              </ProtectedRoute>
+            }
+          />
+        ))}
         <Route
           path="/authority/dashboard"
           element={
@@ -40,6 +59,24 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+        {[
+          "live-tracking",
+          "fids-board",
+          "runway-state",
+          "gate-state",
+          "kpis",
+          "incidents",
+        ].map((moduleId) => (
+          <Route
+            key={`authority-${moduleId}`}
+            path={`/authority/${moduleId}`}
+            element={
+              <ProtectedRoute allowedRoles={["authority"]}>
+                <PortalModulePage role="authority" moduleId={moduleId} roleLabel="AUTHORITY" />
+              </ProtectedRoute>
+            }
+          />
+        ))}
         <Route
           path="/captain/dashboard"
           element={
@@ -48,6 +85,24 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+        {[
+          "pre-flight-brief",
+          "weather",
+          "bird-hazard-radar",
+          "notams",
+          "route-plan",
+          "ai-copilot",
+        ].map((moduleId) => (
+          <Route
+            key={`captain-${moduleId}`}
+            path={`/captain/${moduleId}`}
+            element={
+              <ProtectedRoute allowedRoles={["captain"]}>
+                <PortalModulePage role="captain" moduleId={moduleId} roleLabel="CAPTAIN" />
+              </ProtectedRoute>
+            }
+          />
+        ))}
 
         <Route path="*" element={<NotFound />} />
       </Routes>
