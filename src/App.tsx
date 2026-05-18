@@ -6,11 +6,39 @@ import Landing from "@/pages/Landing";
 import PassengerLogin from "@/pages/login/PassengerLogin";
 import AuthorityLogin from "@/pages/login/AuthorityLogin";
 import CaptainLogin from "@/pages/login/CaptainLogin";
-import PassengerDashboard from "@/pages/dashboards/PassengerDashboard";
-import AuthorityDashboard from "@/pages/dashboards/AuthorityDashboard";
-import CaptainDashboard from "@/pages/dashboards/CaptainDashboard";
-import PortalModulePage from "@/pages/dashboards/PortalModulePage";
 import NotFound from "@/pages/NotFound";
+
+// Passenger
+import PassengerDashboard from "@/pages/portals/passenger/PassengerDashboard";
+import FlightStatus from "@/pages/portals/passenger/FlightStatus";
+import BoardingPass from "@/pages/portals/passenger/BoardingPass";
+import Baggage from "@/pages/portals/passenger/Baggage";
+import TerminalMap from "@/pages/portals/passenger/TerminalMap";
+import Notifications from "@/pages/portals/passenger/Notifications";
+import AIConcierge from "@/pages/portals/passenger/AIConcierge";
+
+// Authority
+import AuthorityDashboard from "@/pages/portals/authority/AuthorityDashboard";
+import LiveTracking from "@/pages/portals/authority/LiveTracking";
+import DigitalTwin from "@/pages/portals/authority/DigitalTwin";
+import FidsBoard from "@/pages/portals/authority/FidsBoard";
+import RunwayState from "@/pages/portals/authority/RunwayState";
+import GateState from "@/pages/portals/authority/GateState";
+import Kpis from "@/pages/portals/authority/Kpis";
+import Incidents from "@/pages/portals/authority/Incidents";
+import AIOps from "@/pages/portals/authority/AIOps";
+
+// Captain
+import CaptainDashboard from "@/pages/portals/captain/CaptainDashboard";
+import Weather from "@/pages/portals/captain/Weather";
+import NotamsPage from "@/pages/portals/captain/Notams";
+import RoutePlan from "@/pages/portals/captain/RoutePlan";
+import AICopilot from "@/pages/portals/captain/AICopilot";
+import BirdHazard from "@/pages/portals/captain/BirdHazard";
+
+const guard = (role: "passenger" | "authority" | "captain", el: React.ReactNode) => (
+  <ProtectedRoute allowedRoles={[role]}>{el}</ProtectedRoute>
+);
 
 export default function App() {
   return (
@@ -25,84 +53,34 @@ export default function App() {
         <Route path="/authority" element={<Navigate to="/authority/dashboard" replace />} />
         <Route path="/captain" element={<Navigate to="/captain/dashboard" replace />} />
 
-        <Route
-          path="/passenger/dashboard"
-          element={
-            <ProtectedRoute allowedRoles={["passenger"]}>
-              <PassengerDashboard />
-            </ProtectedRoute>
-          }
-        />
-        {[
-          "boarding-pass",
-          "flight-status",
-          "terminal-map",
-          "baggage",
-          "ai-concierge",
-          "notifications",
-        ].map((moduleId) => (
-          <Route
-            key={`passenger-${moduleId}`}
-            path={`/passenger/${moduleId}`}
-            element={
-              <ProtectedRoute allowedRoles={["passenger"]}>
-                <PortalModulePage role="passenger" moduleId={moduleId} roleLabel="PASSENGER" />
-              </ProtectedRoute>
-            }
-          />
-        ))}
-        <Route
-          path="/authority/dashboard"
-          element={
-            <ProtectedRoute allowedRoles={["authority"]}>
-              <AuthorityDashboard />
-            </ProtectedRoute>
-          }
-        />
-        {[
-          "live-tracking",
-          "fids-board",
-          "runway-state",
-          "gate-state",
-          "kpis",
-          "incidents",
-        ].map((moduleId) => (
-          <Route
-            key={`authority-${moduleId}`}
-            path={`/authority/${moduleId}`}
-            element={
-              <ProtectedRoute allowedRoles={["authority"]}>
-                <PortalModulePage role="authority" moduleId={moduleId} roleLabel="AUTHORITY" />
-              </ProtectedRoute>
-            }
-          />
-        ))}
-        <Route
-          path="/captain/dashboard"
-          element={
-            <ProtectedRoute allowedRoles={["captain"]}>
-              <CaptainDashboard />
-            </ProtectedRoute>
-          }
-        />
-        {[
-          "pre-flight-brief",
-          "weather",
-          "bird-hazard-radar",
-          "notams",
-          "route-plan",
-          "ai-copilot",
-        ].map((moduleId) => (
-          <Route
-            key={`captain-${moduleId}`}
-            path={`/captain/${moduleId}`}
-            element={
-              <ProtectedRoute allowedRoles={["captain"]}>
-                <PortalModulePage role="captain" moduleId={moduleId} roleLabel="CAPTAIN" />
-              </ProtectedRoute>
-            }
-          />
-        ))}
+        {/* Passenger */}
+        <Route path="/passenger/dashboard" element={guard("passenger", <PassengerDashboard />)} />
+        <Route path="/passenger/flight-status" element={guard("passenger", <FlightStatus />)} />
+        <Route path="/passenger/boarding-pass" element={guard("passenger", <BoardingPass />)} />
+        <Route path="/passenger/baggage" element={guard("passenger", <Baggage />)} />
+        <Route path="/passenger/terminal-map" element={guard("passenger", <TerminalMap />)} />
+        <Route path="/passenger/notifications" element={guard("passenger", <Notifications />)} />
+        <Route path="/passenger/ai-concierge" element={guard("passenger", <AIConcierge />)} />
+
+        {/* Authority */}
+        <Route path="/authority/dashboard" element={guard("authority", <AuthorityDashboard />)} />
+        <Route path="/authority/live-tracking" element={guard("authority", <LiveTracking />)} />
+        <Route path="/authority/digital-twin" element={guard("authority", <DigitalTwin />)} />
+        <Route path="/authority/fids-board" element={guard("authority", <FidsBoard />)} />
+        <Route path="/authority/runway-state" element={guard("authority", <RunwayState />)} />
+        <Route path="/authority/gate-state" element={guard("authority", <GateState />)} />
+        <Route path="/authority/kpis" element={guard("authority", <Kpis />)} />
+        <Route path="/authority/incidents" element={guard("authority", <Incidents />)} />
+        <Route path="/authority/ai-ops" element={guard("authority", <AIOps />)} />
+
+        {/* Captain */}
+        <Route path="/captain/dashboard" element={guard("captain", <CaptainDashboard />)} />
+        <Route path="/captain/pre-flight-brief" element={guard("captain", <CaptainDashboard />)} />
+        <Route path="/captain/weather" element={guard("captain", <Weather />)} />
+        <Route path="/captain/notams" element={guard("captain", <NotamsPage />)} />
+        <Route path="/captain/route-plan" element={guard("captain", <RoutePlan />)} />
+        <Route path="/captain/ai-copilot" element={guard("captain", <AICopilot />)} />
+        <Route path="/captain/bird-hazard" element={guard("captain", <BirdHazard />)} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>

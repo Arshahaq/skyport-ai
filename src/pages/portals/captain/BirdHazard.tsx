@@ -78,9 +78,9 @@ export default function BirdHazard() {
 
   useEffect(() => {
     if (threat.level === "CRITICAL" && events[0]?.msg.indexOf("CRITICAL") === -1) {
-      setEvents((e) => [{ t: time(), msg: `CRITICAL · ${dets.length} birds detected near runway threshold`, severity: "crit" }, ...e].slice(0, 30));
+      setEvents((e) => [{ t: time(), msg: `CRITICAL · ${dets.length} birds detected near runway threshold`, severity: "crit" as const }, ...e].slice(0, 30));
     } else if (threat.level === "HIGH" && events[0]?.msg.indexOf("HIGH") === -1) {
-      setEvents((e) => [{ t: time(), msg: `HIGH · flock activity, advisory issued`, severity: "warn" }, ...e].slice(0, 30));
+      setEvents((e) => [{ t: time(), msg: `HIGH · flock activity, advisory issued`, severity: "warn" as const }, ...e].slice(0, 30));
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [threat.level]);
