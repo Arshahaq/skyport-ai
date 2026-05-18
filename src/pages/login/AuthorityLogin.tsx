@@ -11,7 +11,7 @@ export default function AuthorityLogin() {
       icon={<TowerControl className="h-5 w-5" />}
       demoEmail="ops.controller@aerosync.ai"
       demoPassword="authority123"
-      redirectTo="/authority"
+      redirectTo="/authority/dashboard"
     />
   );
 }
