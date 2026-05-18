@@ -155,7 +155,7 @@ export default function LoginShell({
               </div>
 
               <p className="mt-6 text-center text-xs text-muted-foreground">
-                Portal dashboards arrive in the next build phase. Sign-in is mocked for the demo.
+                Mock authentication — any non-empty credentials work for the demo.
               </p>
             </div>
           </motion.div>
