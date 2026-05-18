@@ -5,7 +5,6 @@
 
 /* ============================================================
  * AeroSync AI — Aviation Operations Design System
- * Soft navy / blue-gray / white with cyan highlights.
  * ============================================================ */
 
 @theme inline {
@@ -48,7 +47,6 @@
 :root {
   --radius: 0.75rem;
 
-  /* Light, premium aviation control palette */
   --background: oklch(0.985 0.005 240);
   --foreground: oklch(0.22 0.04 250);
 
@@ -57,7 +55,7 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.22 0.04 250);
 
-  --primary: oklch(0.32 0.08 250);          /* deep navy */
+  --primary: oklch(0.32 0.08 250);
   --primary-foreground: oklch(0.985 0.005 240);
 
   --secondary: oklch(0.95 0.015 240);
@@ -66,7 +64,7 @@
   --muted: oklch(0.95 0.012 240);
   --muted-foreground: oklch(0.5 0.03 245);
 
-  --accent: oklch(0.72 0.14 220);           /* cyan */
+  --accent: oklch(0.72 0.14 220);
   --accent-foreground: oklch(0.18 0.05 250);
 
   --destructive: oklch(0.6 0.22 25);
@@ -82,7 +80,6 @@
   --runway: oklch(0.42 0.04 250);
   --radar: oklch(0.72 0.14 220);
 
-  /* Gradients & shadows */
   --gradient-hero: linear-gradient(135deg, oklch(0.22 0.06 250) 0%, oklch(0.32 0.08 240) 50%, oklch(0.4 0.1 220) 100%);
   --gradient-sky: linear-gradient(180deg, oklch(0.98 0.01 240) 0%, oklch(0.92 0.025 235) 100%);
   --gradient-accent: linear-gradient(135deg, oklch(0.72 0.14 220) 0%, oklch(0.65 0.18 210) 100%);
@@ -112,15 +109,8 @@
 }
 
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
-
-  html, body {
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-  }
-
+  * { border-color: var(--color-border); }
+  html, body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -133,63 +123,81 @@
 
 @layer utilities {
   .glass {
-    background: oklch(1 0 0 / 0.65);
+    background: oklch(1 0 0 / 0.7);
     backdrop-filter: blur(16px) saturate(140%);
     border: 1px solid oklch(0.32 0.08 250 / 0.08);
   }
-
   .glass-dark {
-    background: oklch(0.22 0.04 250 / 0.7);
+    background: oklch(0.18 0.04 250 / 0.78);
     backdrop-filter: blur(20px) saturate(160%);
     border: 1px solid oklch(1 0 0 / 0.08);
+    color: oklch(0.95 0.01 240);
   }
-
   .text-gradient {
     background: var(--gradient-accent);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-
-  .bg-hero {
-    background: var(--gradient-hero);
-  }
-
+  .bg-hero { background: var(--gradient-hero); }
   .grid-bg {
     background-image:
       linear-gradient(oklch(0.72 0.14 220 / 0.07) 1px, transparent 1px),
       linear-gradient(90deg, oklch(0.72 0.14 220 / 0.07) 1px, transparent 1px);
     background-size: 40px 40px;
   }
-
+  .grid-bg-dark {
+    background-image:
+      linear-gradient(oklch(0.72 0.14 220 / 0.16) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.72 0.14 220 / 0.16) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
   .shadow-elevated { box-shadow: var(--shadow-elevated); }
   .shadow-soft { box-shadow: var(--shadow-soft); }
   .shadow-glow { box-shadow: var(--shadow-glow); }
+  .font-mono { font-family: var(--font-mono); }
+
+  .fids-row { font-family: var(--font-mono); letter-spacing: 0.02em; }
+  .scanline {
+    position: relative; overflow: hidden;
+  }
+  .scanline::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 0%, oklch(0.72 0.14 220 / 0.18) 50%, transparent 100%);
+    height: 30%; animation: scanline-move 2.4s linear infinite;
+    pointer-events: none;
+  }
 }
 
-/* Runway sweep animation */
 @keyframes runway-sweep {
   0% { transform: translateX(-100%); opacity: 0; }
   50% { opacity: 1; }
   100% { transform: translateX(100%); opacity: 0; }
 }
-
 @keyframes radar-pulse {
   0% { transform: scale(0.6); opacity: 0.8; }
   100% { transform: scale(2.4); opacity: 0; }
 }
-
+@keyframes radar-sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
 @keyframes aircraft-glide {
   0% { transform: translate(-10%, 20%) rotate(35deg); }
   100% { transform: translate(110%, -30%) rotate(35deg); }
 }
-
-@keyframes blink-soft {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
+@keyframes blink-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+@keyframes scanline-move { 0% { transform: translateY(-100%); } 100% { transform: translateY(400%); } }
+@keyframes typing-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes runway-lights {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
 }
 
 .animate-runway-sweep { animation: runway-sweep 3s ease-in-out infinite; }
 .animate-radar-pulse { animation: radar-pulse 2.2s ease-out infinite; }
+.animate-radar-sweep { animation: radar-sweep 4s linear infinite; transform-origin: center; }
 .animate-aircraft { animation: aircraft-glide 18s linear infinite; }
 .animate-blink-soft { animation: blink-soft 1.4s ease-in-out infinite; }
+.animate-runway-lights { animation: runway-lights 1.8s ease-in-out infinite; }
