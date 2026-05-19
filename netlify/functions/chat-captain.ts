@@ -25,4 +25,4 @@ export default async (req: Request) => {
   return json(200, result);
 };
 
-export const config = { path: "/api/chat-captain" };
+
