@@ -136,7 +136,7 @@ export default function BirdHazard() {
   ]);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const analyzeRef = useRef<number>();
+  const analyzeRef = useRef<number | undefined>(undefined);
 
   // Draw bounding boxes for current detections
   useEffect(() => {
@@ -183,7 +183,7 @@ export default function BirdHazard() {
           const last = ev[0];
           const msg = `${d.length} bird-like object${d.length > 1 ? "s" : ""} detected (avg conf ${(confidence * 100).toFixed(0)}%)`;
           if (last?.msg === msg) return ev;
-          return [{ t: ts(), msg, severity: confidence >= 0.9 ? "crit" : "warn" }, ...ev].slice(0, 40);
+          return [{ t: ts(), msg, severity: (confidence >= 0.9 ? "crit" : "warn") as EventLog["severity"] }, ...ev].slice(0, 40);
         });
       }
     }, 900);
@@ -206,7 +206,7 @@ export default function BirdHazard() {
     }
     toast.success("Acoustic deterrent activated · 12 kHz directional pulse · 8s");
     setEvents((ev) => [
-      { t: ts(), msg: `Acoustic deterrent activated · sector ${detections[0].x < 0.5 ? "WEST" : "EAST"} · ${detections.length} targets`, severity: "warn" },
+      { t: ts(), msg: `Acoustic deterrent activated · sector ${detections[0].x < 0.5 ? "WEST" : "EAST"} · ${detections.length} targets`, severity: "warn" as EventLog["severity"] },
       ...ev,
     ].slice(0, 40));
   };

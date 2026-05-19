@@ -137,7 +137,7 @@ export default function AirportTwin({
   const [showWeather, setShowWeather] = useState(true);
   const dragRef = useRef<{ x: number; y: number; startX: number; startY: number } | null>(null);
   const lastTsRef = useRef<number | null>(null);
-  const rafRef = useRef<number>();
+  const rafRef = useRef<number | undefined>(undefined);
   const { data: wx } = useBLRWeather();
 
   /* rAF animation loop — smooth, framerate-independent */
