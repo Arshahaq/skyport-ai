@@ -6,12 +6,22 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
+# Forward /api/* (used by the frontend) to the default Netlify Functions URL.
 [[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/:splat"
   status = 200
   force = true
 
+# Ensure direct /.netlify/functions/* hits the function and is NOT swallowed
+# by the SPA fallback below.
+[[redirects]]
+  from = "/.netlify/functions/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+  force = true
+
+# SPA fallback — must come LAST so it doesn't override function routes.
 [[redirects]]
   from = "/*"
   to = "/index.html"
