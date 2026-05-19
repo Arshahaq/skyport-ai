@@ -182,7 +182,8 @@ export default function AirportTwin({
           return { ...ac, segIdx: newSeg, segT: Math.min(1, Math.max(0, newT)), state: newState, pauseLeft: newPause };
         }),
       );
-      rafRef.current = requestAnimationFrame(step);
+    rafRef.current = requestAnimationFrame(step);
+    void step;
     };
     rafRef.current = requestAnimationFrame(step);
     return () => { if (rafRef.current) cancelAnimationFrame(rafRef.current); lastTsRef.current = null; };
